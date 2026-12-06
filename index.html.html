@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capodanno in Thailandia — Davide Rocknrolla</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F7F3EE;
+  --cream-dark: #EDE8E0;
+  --ink: #1A1612;
+  --ink-light: #4A4540;
+  --red: #A51931;
+  --navy: #2D2A4A;
+  --gold: #C8A96A;
+  --border: rgba(26,22,18,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:3rem 2rem;
+  position:relative;
+  background:var(--ink);
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 80%, rgba(168,25,49,0.18) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  font-family:'Space Mono',monospace;
+  font-size:10px;font-weight:400;
+  letter-spacing:.35em;text-transform:uppercase;
+  color:rgba(247,243,238,.4);
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp .8s .2s forwards;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.5rem,11vw,9rem);
+  font-weight:900;line-height:.95;
+  font-style:italic;
+  color:#F7F3EE;
+  opacity:0;animation:fadeUp .8s .4s forwards;
+  letter-spacing:-.02em;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--red);
+  display:block;
+  font-size:.55em;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  margin-bottom:.5rem;
+}
+.hero-sub{
+  margin-top:2rem;font-size:.85rem;font-weight:400;
+  color:rgba(247,243,238,.45);max-width:440px;
+  letter-spacing:.08em;text-transform:uppercase;
+  opacity:0;animation:fadeUp .8s .6s forwards;
+  font-family:'Space Mono',monospace;
+}
+.hero-dates{
+  margin-top:2.5rem;display:flex;gap:2rem;align-items:center;
+  opacity:0;animation:fadeUp .8s .8s forwards;
+}
+.hero-date-block{text-align:center;}
+.hero-date-label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(247,243,238,.35);font-family:'Space Mono',monospace;}
+.hero-date-val{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;font-style:italic;color:#F7F3EE;margin-top:2px;}
+.hero-date-sep{color:var(--red);font-size:2rem;padding-top:8px;}
+.hero-cta{
+  margin-top:3rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeUp .8s 1s forwards;
+}
+.btn-primary{
+  padding:13px 36px;
+  background:var(--red);color:#F7F3EE;
+  font-family:'Space Mono',monospace;
+  font-size:11px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:background .2s,transform .15s;
+}
+.btn-primary:hover{background:#7A1225;transform:translateY(-2px);}
+.btn-outline{
+  padding:13px 36px;
+  background:transparent;color:#F7F3EE;
+  font-family:'Space Mono',monospace;
+  font-size:11px;font-weight:400;
+  letter-spacing:.2em;text-transform:uppercase;
+  text-decoration:none;border:1px solid rgba(247,243,238,.2);
+  cursor:pointer;transition:border-color .2s,transform .15s;
+}
+.btn-outline:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px);}
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  opacity:0;animation:fadeUp .6s 1.4s forwards;
+}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--red),transparent);animation:scrollPulse 2s infinite;}
+
+/* MARQUEE */
+.marquee-wrap{
+  background:var(--red);
+  overflow:hidden;padding:10px 0;
+  border-top:1px solid rgba(247,243,238,.1);
+}
+.marquee-inner{
+  display:flex;gap:0;white-space:nowrap;
+  animation:marqueeScroll 30s linear infinite;
+}
+.marquee-text{
+  font-family:'Space Mono',monospace;
+  font-size:10px;font-weight:700;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:#F7F3EE;padding:0 3rem;opacity:.9;
+}
+
+/* SEZIONI CHIARE */
+section{padding:6rem 2rem;max-width:960px;margin:0 auto;}
+.section-label{
+  font-family:'Space Mono',monospace;
+  font-size:9px;font-weight:700;
+  letter-spacing:.35em;text-transform:uppercase;
+  color:var(--red);margin-bottom:1.25rem;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,5vw,3.8rem);
+  font-weight:900;font-style:italic;
+  line-height:1.05;margin-bottom:1.5rem;
+  color:var(--ink);
+}
+.divider{width:48px;height:2px;background:var(--red);margin:2rem 0;}
+
+/* HIGHLIGHTS */
+.highlights{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:0;border:1px solid var(--border);margin:3rem 0;
+}
+.highlight-item{
+  padding:2rem 1.5rem;text-align:center;
+  border-right:1px solid var(--border);
+  transition:background .2s;
+}
+.highlight-item:last-child{border-right:none;}
+.highlight-item:hover{background:var(--cream-dark);}
+.highlight-num{
+  font-family:'Playfair Display',serif;
+  font-size:3.5rem;font-weight:900;font-style:italic;
+  color:var(--red);line-height:1;
+}
+.highlight-label{
+  font-family:'Space Mono',monospace;
+  font-size:9px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-light);margin-top:8px;
+}
+
+/* ITINERARIO TIMELINE */
+.itinerary{max-width:960px;margin:0 auto;padding:0 2rem 6rem;}
+.phase-header{display:flex;align-items:center;gap:1rem;margin:3.5rem 0 2rem;}
+.phase-line{flex:1;height:1px;background:var(--border);}
+.phase-title{
+  font-family:'Space Mono',monospace;font-size:9px;font-weight:700;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--navy);white-space:nowrap;
+}
+
+/* TIMELINE DAY */
+.day-row{
+  display:grid;grid-template-columns:80px 1fr;
+  gap:0;margin-bottom:3px;cursor:pointer;
+  border:1px solid var(--border);
+  transition:border-color .2s;
+}
+.day-row:hover{border-color:var(--red);}
+.day-num-col{
+  background:var(--ink);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:1.5rem .5rem;min-height:76px;
+  transition:background .2s;
+}
+.day-row:hover .day-num-col{background:var(--red);}
+.day-num-col .dn{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:900;font-style:italic;
+  color:#F7F3EE;line-height:1;
+}
+.day-num-col .dm{
+  font-family:'Space Mono',monospace;
+  font-size:8px;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(247,243,238,.4);margin-top:3px;
+}
+.day-main{
+  background:var(--cream);
+  padding:1.25rem 1.75rem;
+  transition:background .2s;
+}
+.day-row:hover .day-main{background:var(--cream-dark);}
+.day-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;}
+.day-title-text{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;font-weight:700;
+  color:var(--ink);line-height:1.2;
+}
+.day-loc{
+  font-family:'Space Mono',monospace;
+  font-size:9px;color:var(--ink-light);margin-top:4px;
+  letter-spacing:.05em;
+}
+.day-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:.6rem;}
+.tag{
+  font-family:'Space Mono',monospace;
+  font-size:9px;padding:2px 8px;
+  letter-spacing:.08em;text-transform:uppercase;border:1px solid;
+}
+.tag-a{border-color:var(--navy);color:var(--navy);}
+.tag-r{border-color:var(--border);color:var(--ink-light);}
+.tag-p{border-color:var(--red);color:var(--red);}
+.tag-t{border-color:var(--red);color:#8B6914;}
+.tag-s{border-color:#7A4FA0;color:#7A4FA0;}
+.chev-icon{color:var(--ink-light);font-size:18px;transition:transform .25s;flex-shrink:0;margin-top:3px;}
+.day-body{display:none;padding-top:1.25rem;border-top:1px solid var(--border);margin-top:1rem;}
+.day-body.open{display:block;}
+.chev-icon.open{transform:rotate(180deg);}
+.activity-list{display:flex;flex-direction:column;gap:.6rem;}
+.act{
+  display:flex;gap:.75rem;align-items:flex-start;
+  padding:.75rem 1rem;background:var(--cream-dark);
+  border-left:2px solid var(--border);
+}
+.act-icon{font-size:1rem;flex-shrink:0;margin-top:3px;}
+.act-name{font-size:.85rem;font-weight:500;color:var(--ink);}
+.act-desc{font-size:.775rem;color:var(--ink-light);margin-top:3px;line-height:1.6;}
+.act-cost{font-size:.75rem;color:var(--red);margin-top:4px;}
+.tip{margin-top:1rem;padding:.75rem 1rem;border-left:2px solid var(--gold);background:#FBF7EE;font-size:.775rem;color:var(--ink-light);line-height:1.6;}
+.tip strong{color:var(--ink);font-weight:500;}
+.inc{font-size:9px;padding:2px 7px;background:rgba(45,42,74,.08);color:var(--navy);border:1px solid rgba(45,42,74,.2);font-weight:700;letter-spacing:.05em;white-space:nowrap;margin-left:5px;vertical-align:middle;font-family:'Space Mono',monospace;text-transform:uppercase;}
+.ninc{font-size:9px;padding:2px 7px;background:rgba(168,25,49,.07);color:var(--red);border:1px solid rgba(168,25,49,.2);font-weight:700;letter-spacing:.05em;white-space:nowrap;margin-left:5px;vertical-align:middle;font-family:'Space Mono',monospace;text-transform:uppercase;}
+
+/* VOLI */
+.flights-section{background:var(--ink);padding:5rem 2rem;}
+.flights-inner{max-width:960px;margin:0 auto;}
+.flight-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:rgba(247,243,238,.08);margin-top:2.5rem;}
+.flight-card{background:#221E1A;padding:2rem;}
+.flight-route{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;}
+.flight-city{text-align:center;}
+.flight-iata{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;font-style:italic;color:#F7F3EE;}
+.flight-city-name{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(247,243,238,.35);margin-top:3px;}
+.flight-arrow{color:var(--red);font-size:1.5rem;flex:1;text-align:center;}
+.flight-detail{display:flex;justify-content:space-between;margin-top:.5rem;}
+.fd-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(247,243,238,.35);}
+.fd-val{font-size:.875rem;color:#F7F3EE;margin-top:2px;}
+.flight-note{font-size:.75rem;color:rgba(247,243,238,.4);margin-top:1rem;line-height:1.5;border-top:1px solid rgba(247,243,238,.08);padding-top:1rem;}
+
+/* BUDGET */
+.budget-section{max-width:960px;margin:0 auto;padding:5rem 2rem;}
+.budget-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);margin:2rem 0;}
+.budget-item{padding:1.75rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);transition:background .2s;}
+.budget-item:hover{background:var(--cream-dark);}
+.budget-cat{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);}
+.budget-val{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;font-style:italic;color:var(--red);margin-top:4px;line-height:1;}
+.budget-val span{font-size:1rem;color:var(--ink-light);font-style:normal;}
+.budget-sub{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--ink-light);margin-top:6px;letter-spacing:.03em;}
+.budget-total{border:2px solid var(--ink);padding:2.5rem;text-align:center;margin-top:2rem;background:var(--ink);}
+.budget-total-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(247,243,238,.4);}
+.budget-total-val{font-family:'Playfair Display',serif;font-size:4.5rem;font-weight:900;font-style:italic;color:var(--red);margin-top:8px;line-height:1;}
+.budget-total-note{font-family:'Space Mono',monospace;font-size:.75rem;color:rgba(247,243,238,.4);margin-top:10px;}
+
+/* INFO UTILI */
+.info-section{background:var(--cream-dark);padding:5rem 2rem;border-top:1px solid var(--border);}
+.info-inner{max-width:960px;margin:0 auto;}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border:1px solid var(--border);margin-top:2.5rem;}
+.info-card{padding:2rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.info-icon{font-size:1.25rem;margin-bottom:1rem;}
+.info-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;font-style:italic;color:var(--ink);margin-bottom:.75rem;}
+.info-body{font-size:.8rem;color:var(--ink-light);line-height:1.8;}
+.info-body a{color:var(--red);text-decoration:none;border-bottom:1px solid rgba(168,25,49,.25);}
+.info-body a:hover{border-color:var(--red);}
+.info-body strong{color:var(--ink);font-weight:500;}
+.info-alert{margin-top:1rem;padding:.75rem;background:rgba(168,25,49,.06);border-left:2px solid var(--red);font-size:.75rem;color:var(--ink-light);line-height:1.6;}
+
+/* COSA PORTARE */
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid var(--border);margin-top:2rem;}
+.pack-col{padding:1.75rem;border-right:1px solid var(--border);}
+.pack-col-title{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--navy);margin-bottom:1rem;font-weight:700;}
+.pack-col ul{list-style:none;}
+.pack-col ul li{font-size:.8rem;color:var(--ink-light);padding:5px 0;border-bottom:1px solid var(--border);line-height:1.4;}
+.pack-col ul li::before{content:'—';color:var(--red);margin-right:8px;font-size:.65rem;}
+
+/* NOTE */
+.note-box{background:var(--cream);border-left:3px solid var(--red);padding:1rem 1.25rem;margin-bottom:.8rem;}
+.note-title{font-size:.85rem;font-weight:500;color:var(--ink);margin-bottom:4px;}
+.note-text{font-size:.8rem;color:var(--ink-light);line-height:1.7;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:3rem 2rem;text-align:center;max-width:960px;margin:0 auto;}
+footer p{font-size:.8rem;color:var(--ink-light);line-height:1.8;font-family:'Space Mono',monospace;}
+footer strong{color:var(--ink);font-weight:700;}
+
+/* NOTE IMPORTANTI */
+.luna-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;border:1px solid var(--border);margin-top:.5rem;}
+.luna-item{padding:8px 12px;text-align:center;border-right:1px solid var(--border);}
+.luna-mese{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);}
+.luna-data{font-size:.9rem;font-weight:500;color:var(--ink);margin-top:2px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scrollPulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+@keyframes marqueeScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+@media(max-width:600px){
+  .hero h1{font-size:3.5rem;}
+  .hero-dates{gap:1rem;}
+  .day-row{grid-template-columns:60px 1fr;}
+  .day-num-col .dn{font-size:1.6rem;}
+  .budget-grid{grid-template-columns:1fr 1fr;}
+  .highlights{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div style="margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .2s forwards;">
+    <span style="font-family:'Space Mono',monospace;font-size:.75rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(247,243,238,.5);">SEI UN VIAGGIATORE ROCKNROLLA?</span>
+  </div>
+  <h1>Capodanno<br><em>in Thailandia</em></h1>
+  <p class="hero-sub">Phuket · Similan Islands · Phi Phi · Phang Nga Bay · Bangkok<br>Spiagge, coralli, avventura e un Capodanno da ricordare per sempre</p>
+  <div class="hero-dates">
+    <div class="hero-date-block">
+      <div class="hero-date-label">Partenza</div>
+      <div class="hero-date-val">29 Dic</div>
+    </div>
+    <div class="hero-date-sep">→</div>
+    <div class="hero-date-block">
+      <div class="hero-date-label">Rientro</div>
+      <div class="hero-date-val">10 Gen</div>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a href="#itinerario" class="btn-primary">Vedi il programma</a>
+    <a href="#info" class="btn-outline">Info utili</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-text">THAILAND · CAPODANNO 2026 · 29 DIC → 10 GEN · VIAGGIATORE ROCKNROLLA ·</span>
+    <span class="marquee-text">PHUKET · SIMILAN ISLANDS · PHI PHI · PHANG NGA BAY · BANGKOK · AYUTTHAYA ·</span>
+    <span class="marquee-text">THAILAND · CAPODANNO 2026 · 29 DIC → 10 GEN · VIAGGIATORE ROCKNROLLA ·</span>
+    <span class="marquee-text">PHUKET · SIMILAN ISLANDS · PHI PHI · PHANG NGA BAY · BANGKOK · AYUTTHAYA ·</span>
+    <span class="marquee-text">THAILAND · CAPODANNO 2026 · 29 DIC → 10 GEN · VIAGGIATORE ROCKNROLLA ·</span>
+    <span class="marquee-text">PHUKET · SIMILAN ISLANDS · PHI PHI · PHANG NGA BAY · BANGKOK · AYUTTHAYA ·</span>
+  </div>
+</div>
+
+<!-- HIGHLIGHTS -->
+<section>
+  <p class="section-label">Il viaggio in numeri</p>
+  <h2 class="section-title">Un itinerario<br>costruito per voi</h2>
+  <div class="divider"></div>
+  <div class="highlights">
+    <div class="highlight-item"><div class="highlight-num">12</div><div class="highlight-label">Notti</div></div>
+    <div class="highlight-item"><div class="highlight-num">5</div><div class="highlight-label">Destinazioni</div></div>
+    <div class="highlight-item"><div class="highlight-num">10</div><div class="highlight-label">Esperienze</div></div>
+    <div class="highlight-item"><div class="highlight-num">31</div><div class="highlight-label">Capodanno a Patong</div></div>
+  </div>
+  <p style="color:var(--ink-light);font-size:.9rem;max-width:600px;">Da Patong alle meraviglie di Phang Nga Bay, dai templi di Bangkok alle rovine di Ayutthaya, dalla boxe Muay Thai alla crociera sul Chao Phraya. Un viaggio tra natura, cultura e adrenalina — con il Capodanno più bello della vita.</p>
+</section>
+
+<!-- TESTO EVOCATIVO -->
+<section style="padding:5rem 2rem;max-width:900px;margin:0 auto;border-top:1px solid rgba(168,25,49,.1);">
+  <p class="section-label">Non una vacanza</p>
+  <h2 style="font-family:Barlow Condensed,sans-serif;font-size:clamp(2.5rem,6vw,4rem);font-weight:900;font-style:italic;line-height:1;margin-bottom:2rem;">Un viaggio.<br><em style="color:var(--red);">Un viaggio vero.</em></h2>
+  <div class="divider"></div>
+  <div style="max-width:640px;color:var(--ink-light);font-size:1rem;line-height:1.9;display:flex;flex-direction:column;gap:1.5rem;">
+    <p>La vacanza è un posto. Il viaggio è uno stato mentale.</p>
+    <p>Non stiamo andando in Thailandia per rilassarci. Ci andiamo per svegliarci. Per ricordarci come si sta al mondo quando smetti di guardarlo attraverso uno schermo.</p>
+    <p>Nuoterai in acque che sembrano dipinte. Ottanta metri di barriera corallina a due passi dalla riva, pesci tropicali che ti sfiorano. Festeggerai il Capodanno con i piedi nella sabbia e fuochi d'artificio sul mare. Guarderai il tramonto da un'isola deserta e capirai una cosa semplice: quel momento non si compra, non si filtra, non si condivide. Si vive e basta.</p>
+    <p>La Thailandia ti entra dentro e non te la scrolli più di dosso. I templi dorati alle sei di mattina quando ancora non c'è nessuno. Il caos di Bangkok che ti fa sentire più vivo di quanto ti sia mai sentito in qualsiasi città europea. Le baie turchesi di Phi Phi che sembrano finte — e invece sono lì, davanti a te.</p>
+    <p style="border-left:3px solid var(--red);padding-left:1.25rem;font-style:italic;">Un viaggio autentico non va sempre come previsto. Un tour che inizia all'alba quando vorresti dormire, un temporale improvviso che cambia i piani, un momento che non avevi pianificato e che diventa il ricordo più bello. Sono questi i momenti che ricordi — non quelli che hai pianificato. L'autenticità non è una scenografia. È quello che succede quando smetti di controllare e inizi ad accettare.</p>
+    <p>Poi ci sono le persone. Quelle che non sapevi che esistevano prima di questo viaggio. Un gruppo non è una comitiva — è il posto dove nascono le amicizie che reggono davvero, perché sono nate in mezzo a qualcosa di vero.</p>
+    <blockquote style="border-left:3px solid var(--navy);padding:1.25rem 1.5rem;margin:1.5rem 0 0;background:rgba(45,42,74,.05);">
+      <p style="font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:300;font-style:italic;color:var(--ink);line-height:1.9;">"Quando qualcuno mi chiede: &ldquo;Cos'è un Viaggiatore Rocknrolla?&rdquo; glielo dico. Non è solo spiagge, cocktail e foto per Instagram. Oh no, è molto di più amico mio. Piace a tutti viaggiare: qualcuno vuole il relax, qualcun altro l'avventura, altri la cultura, il cibo, le feste o semplicemente sparire per un po'. Ma un Viaggiatore Rocknrolla... oh è diverso. Perché un vero Viaggiatore Rocknrolla vuole tutto."</p>
+      <p style="font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-top:.75rem;font-family:Barlow Condensed,sans-serif;font-weight:700;">— Davide Rocknrolla</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- MAPPA -->
+<div style="background:var(--cream-dark);padding:4rem 2rem;border-top:1px solid rgba(165,25,49,.15);">
+  <div style="max-width:900px;margin:0 auto;">
+    <p class="section-label">Il percorso</p>
+    <h2 style="font-family:Barlow Condensed,sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;font-style:italic;line-height:1;margin-bottom:1rem;">Tutti gli spostamenti<br><em style="color:var(--red);">sulla mappa</em></h2>
+    <div class="divider"></div>
+    <p style="color:var(--ink-light);font-size:.9rem;margin-bottom:2rem;">Phuket · Similan Islands · Phang Nga Bay · Koh Panyee · James Bond Island · Maya Bay · Phi Phi · Bamboo Island · Bangkok · Ayutthaya · Maeklong · King Power</p>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+    <div id="tripmap" style="width:100%;height:520px;border-radius:4px;overflow:hidden;border:1px solid var(--border);"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script>
+    (function(){
+      var map = L.map('tripmap', {zoomControl:true, scrollWheelZoom:false}).setView([9.0, 99.5], 6);
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; <a href="https://openstreetmap.org">OSM</a>',
+        subdomains: 'abcd', maxZoom: 19
+      }).addTo(map);
+
+      var stops = [
+        {lat:7.895880,  lng:98.296833, day:"30-31 Dic",  name:"Patong Beach — Phuket",        note:"Arrivo · Capodanno sulla spiaggia.",              color:"#A51931", n:1},
+        {lat:8.650000,  lng:97.650000, day:"1 Gen",       name:"Similan Islands",              note:"Barriera corallina · Donald Duck Bay · Snorkeling.", color:"#A51931", n:2},
+        {lat:8.295000,  lng:98.515000, day:"5 Gen",       name:"Hong Island — Phang Nga Bay",  note:"Kayak nelle grotte marine.",                     color:"#A51931", n:3},
+        {lat:8.335320,  lng:98.502064, day:"5 Gen",       name:"Koh Panyee",                   note:"Villaggio galleggiante su palafitte · pranzo.",   color:"#A51931", n:4},
+        {lat:8.273611,  lng:98.501389, day:"5 Gen",       name:"James Bond Island",             note:"Khao Phing Kan · Samet Nangshe Viewpoint.",      color:"#A51931", n:5},
+        {lat:7.676567,  lng:98.766033, day:"4 Gen",       name:"Maya Bay — Phi Phi Leh",        note:"La baia di The Beach · all'alba.",               color:"#A51931", n:6},
+        {lat:7.739167,  lng:98.778056, day:"4 Gen",       name:"Bamboo Island",                 note:"Snorkeling · pranzo a buffet.",                  color:"#A51931", n:7},
+        {lat:7.740000,  lng:98.778000, day:"4 Gen",       name:"Phi Phi Don — Viewpoint",       note:"Vista sull'istmo con le due baie turchesi.",    color:"#2D2A4A", n:8},
+        {lat:13.749856, lng:100.491577,day:"6-10 Gen",    name:"Bangkok",                       note:"Grand Palace · Muay Thai · Crociera Chao Phraya.", color:"#A51931", n:9},
+        {lat:14.350629, lng:100.557038,day:"8 Gen",       name:"Ayutthaya UNESCO",              note:"Rovine dell'antica capitale · in tuk tuk o bici.", color:"#A51931", n:10},
+        {lat:13.407429, lng:99.998503, day:"9 Gen",       name:"Maeklong Railway Market",       note:"Il mercato costruito sui binari.",                color:"#2D2A4A", n:11},
+        {lat:13.724154, lng:100.528293,day:"10 Gen",      name:"King Power Mahanakhon",         note:"Pavimento di vetro a 314m.",                     color:"#A51931", n:12},
+      ];
+
+      stops.forEach(function(s){
+        var icon = L.divIcon({
+          className: '',
+          html: '<div style="background:'+s.color+';color:#fff;font-family:Barlow Condensed,sans-serif;font-size:11px;font-weight:700;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.5);box-shadow:0 2px 8px rgba(0,0,0,.6);">'+s.n+'</div>',
+          iconSize:[26,26], iconAnchor:[13,13], popupAnchor:[0,-16]
+        });
+        L.marker([s.lat, s.lng], {icon:icon}).addTo(map).bindPopup(
+          '<div style="font-family:Barlow Condensed,sans-serif;min-width:200px;">'+
+          '<div style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:'+s.color+';font-weight:700;margin-bottom:3px;">'+s.day+'</div>'+
+          '<div style="font-size:15px;font-weight:700;color:#111;margin-bottom:4px;">'+s.name+'</div>'+
+          '<div style="font-size:12px;color:#555;line-height:1.5;">'+s.note+'</div>'+
+          '</div>', {maxWidth:240}
+        );
+      });
+
+      var latlngs = stops.map(function(s){return [s.lat,s.lng];});
+      L.polyline(latlngs, {color:'#A51931', weight:2, opacity:0.5, dashArray:'6,5'}).addTo(map);
+
+      // Airplane icons on key transfer points
+      var planeIcon = function(rotation) {
+        return L.divIcon({
+          className: '',
+          html: '<div style="font-size:18px;transform:rotate('+rotation+'deg);filter:drop-shadow(0 1px 3px rgba(0,0,0,.6));">✈</div>',
+          iconSize:[24,24], iconAnchor:[12,12]
+        });
+      };
+      // FCO → Phuket arrival
+      L.marker([9.5, 98.5], {icon: planeIcon(135), zIndexOffset:-100}).addTo(map)
+        .bindPopup('<div style="font-family:Barlow Condensed,sans-serif;"><b style="color:#A51931;">✈ Volo A/R</b><br><div style="font-size:12px;color:#555;">Roma FCO → Phuket HKT<br>29 dic · 15:10 partenza</div></div>');
+      // Krabi → Bangkok internal flight
+      L.marker([10.8, 99.8], {icon: planeIcon(45), zIndexOffset:-100}).addTo(map)
+        .bindPopup('<div style="font-family:Barlow Condensed,sans-serif;"><b style="color:#A51931;">✈ Volo interno</b><br><div style="font-size:12px;color:#555;">Phuket HKT → Bangkok BKK<br>6 gennaio</div></div>');
+    })();
+    </script>
+    <p style="font-size:.75rem;color:var(--ink-light);margin-top:.75rem;text-align:center;">Phuket · Similan Islands · Phang Nga Bay · Koh Panyee · James Bond Island · Maya Bay · Phi Phi · Bamboo Island · Bangkok · Ayutthaya · Maeklong · King Power</p>
+  </div>
+</div>
+
+<!-- ITINERARIO -->
+<div class="itinerary" id="itinerario">
+  <p class="section-label">Giorno per giorno</p>
+  <h2 class="section-title">Il programma<br><em>completo</em></h2>
+  <div class="divider"></div>
+
+  <div class="phase-header"><div class="phase-line"></div><div class="phase-title">Fase 1 — In volo · 29 dic</div><div class="phase-line"></div></div>
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">29</span><span class="dm">Dic</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Si parte — Roma → Phuket</div><div class="day-loc">Volo FCO 15:10 · Terminal 3 · 21h45 con scalo</div><div class="day-tags"><span class="tag tag-t">transfer</span></div></div><span class="chev-icon">&#8964;</span></div>
+      <div class="day-body"><div class="activity-list">
+        <div class="act"><span class="act-icon">✈️</span><div><div class="act-name">Partenza Roma Fiumicino — Terminal 3 <span class="ninc">✗ escluso</span></div><div class="act-desc">Decollo 15:10. Volo confermato con 1 scalo. Si atterra a Phuket il 30 dicembre alle 18:55.</div></div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="phase-header"><div class="phase-line"></div><div class="phase-title">Fase 2 — Phuket · 30 dic – 5 gen</div><div class="phase-line"></div></div>
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">30</span><span class="dm">Dic</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Arrivo a Phuket</div><div class="day-loc">Aeroporto HKT 18:55 · Sistemazione alloggio · 🏨 Patong, Phuket</div><div class="day-tags"><span class="tag tag-t">transfer</span><span class="tag tag-r">relax</span></div></div><span class="chev-icon">&#8964;</span></div>
+      <div class="day-body"><div class="activity-list">
+        <div class="act"><span class="act-icon">🛬</span><div><div class="act-name">Arrivo 18:55 — Phuket International Airport <span class="inc">✓ incluso</span></div><div class="act-desc">Dogana e transfer in Grab verso Patong. Check-in hotel e sistemazione alloggio. Prima cena thai vicino all'hotel. A letto presto.</div></div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">31</span><span class="dm">Dic</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Cambio soldi + Bangla Road + Capodanno 🎆</div><div class="day-loc">Patong · Cambio valuta · Bangla Road · Mezzanotte in spiaggia · 🏨 Patong, Phuket</div><div class="day-tags"><span class="tag tag-s">speciale</span><span class="tag tag-p">party</span></div></div><span class="chev-icon">&#8964;</span></div>
+      <div class="day-body"><div class="activity-list">
+        <div class="act"><span class="act-icon">💱</span><div><div class="act-name">Mattina: cambio soldi</div><div class="act-desc">Cambia i baht appena arrivi — i migliori tassi di cambio si trovano nei SuperRich o nei cambiavalute locali, non nelle banche o in aeroporto.</div></div></div>
+        <div class="act"><span class="act-icon">⛵</span><div><div class="act-name">Pomeriggio: Freedom Beach</div><div class="act-desc">Spiaggia nascosta raggiungibile solo in longtail boat da Patong — 10 minuti. Sabbia bianchissima, quasi sempre deserta. Una delle spiagge più belle di Phuket lontana dalla folla.</div></div></div>
+        <div class="act"><span class="act-icon">🌃</span><div><div class="act-name">Sera: Bangla Road</div><div class="act-desc">La strada più iconica di Phuket — locali, musica, artisti di strada. Da fare almeno una volta.</div></div></div>
+        <div class="act"><span class="act-icon">🎆</span><div><div class="act-name">Mezzanotte: Capodanno in spiaggia</div><div class="act-desc">Fuochi d'artificio sulla spiaggia di Patong, musica e cocktail. La notte più grande di Phuket.</div></div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">1</span><span class="dm">Gen</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Similan Islands — giornata intera</div><div class="day-loc">Phuket · Pickup ore 04:00 · Parco Nazionale Marino · Snorkeling</div></div><span class="chev-icon">&#8964;</span></div>
+      
+      
+      <div style="background:#1a3300;border-left:4px solid #C8A000;padding:8px 20px;display:flex;align-items:center;gap:10px;"><span style="font-size:14px;">✅</span><div><div style="font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C8A000;">Tour incluso nella tariffa</div><div style="font-size:11px;font-weight:700;color:#F7F3EE;">Isole Similan — tutto pagato</div></div></div>
+      <div class="day-body"><div class="activity-list">
+        <div class="act"><span class="act-icon">🐠</span><div><div class="act-name">Tour Isole Similan — Partenza Anticipata <span class="inc">✓ incluso</span></div><div class="act-desc">⏰ Pickup ore 04:00 dall'hotel. Motoscafo verso le Similan — tra le barriere coralline più belle del mondo. Donald Duck Bay per snorkeling e spiaggia di sabbia bianca. Koh Miang con pranzo a Honeymoon Bay e Princess Bay. Rientro al molo alle 16:00. Include: transfer, biglietti parco nazionale, colazione, pranzo, snack a bordo, attrezzatura snorkeling, guida multilingue.</div></div></div>
+      </div></div></div>
+      <div class="day-body-placeholder"><div class="day-tags"><span class="tag tag-s">speciale</span><span class="tag tag-a">avventura</span></div></div><span class="chev-icon">&#8964;</span></div>
+            
+      </div>
+      
+      
+      
+    
+  
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">2</span><span class="dm">Gen</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Giornata libera — Phuket da esplorare</div><div class="day-loc">Phuket · Spiagge · Panorami · Natura</div><div class="day-tags"><span class="tag tag-r">relax</span><span class="tag tag-a">avventura</span></div></div><span class="chev-icon">&#8964;</span></div>
+      <div class="day-body"><div class="activity-list">
+
+        <div style="font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);padding:4px 0 8px;">🏖️ SPIAGGE</div>
+        <div class="act"><span class="act-icon">🏖️</span><div>
+          <div class="act-name">Freedom Beach</div>
+          <div class="act-desc">Spiaggia nascosta, sabbia bianca, quasi sempre deserta. A piedi fino al molo + longtail 10 min.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">✓ Gratuito</span>
+            <span style="background:#F7F3EE;color:#1A1612;font-size:7px;font-weight:900;padding:2px 8px;">🚶 25 min + longtail</span>
+            <span style="background:#FFD700;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">Longtail ~100฿ a/r</span>
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">👕 Abbigliamento libero</span>
+          </div>
+        </div></div>
+        <div class="act"><span class="act-icon">🏖️</span><div>
+          <div class="act-name">Karon Beach</div>
+          <div class="act-desc">Lunga e meno affollata di Patong. Ottima per nuotare.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">✓ Gratuito</span>
+            <span style="background:#A0AACC;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">🚗 Grab ~15 min · ~80฿</span>
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">👕 Abbigliamento libero</span>
+          </div>
+        </div></div>
+        <div class="act"><span class="act-icon">🏖️</span><div>
+          <div class="act-name">Nai Harn Beach</div>
+          <div class="act-desc">Una delle più belle del sud Phuket. Tranquilla e cristallina.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">✓ Gratuito</span>
+            <span style="background:#A0AACC;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">🚗 Grab ~25 min · ~120฿</span>
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">👕 Abbigliamento libero</span>
+          </div>
+        </div></div>
+
+        <div style="font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);padding:8px 0 4px;">🌅 PANORAMI E NATURA</div>
+        <div class="act"><span class="act-icon">🌅</span><div>
+          <div class="act-name">Promthep Cape — tramonto</div>
+          <div class="act-desc">Il punto panoramico più iconico di Phuket. Vista a 360° sul Mar delle Andamane. Arriva alle 17:30.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">✓ Gratuito</span>
+            <span style="background:#A0AACC;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">🚗 Grab ~25 min · ~120฿</span>
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">👕 Abbigliamento libero</span>
+          </div>
+        </div></div>
+        <div class="act"><span class="act-icon">👀</span><div>
+          <div class="act-name">Karon Viewpoint</div>
+          <div class="act-desc">Vista su 3 baie contemporaneamente. Molto scenografico, meno affollato di Promthep.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">✓ Gratuito</span>
+            <span style="background:#A0AACC;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">🚗 Grab ~20 min · ~100฿</span>
+          </div>
+        </div></div>
+        <div class="act"><span class="act-icon">🧘</span><div>
+          <div class="act-name">Big Buddha</div>
+          <div class="act-desc">Statua bianca da 45 metri visibile da tutta Phuket. Panorama spettacolare dall'alto.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">✓ Gratuito</span>
+            <span style="background:#A0AACC;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">🚗 Grab ~20 min · ~100฿</span>
+            <span style="background:#A51931;color:#fff;font-size:7px;font-weight:900;padding:2px 8px;">👗 Coprente obbligatorio</span>
+          </div>
+        </div></div>
+
+        <div style="font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);padding:8px 0 4px;">🎡 DIVERTIMENTO</div>
+        <div class="act"><span class="act-icon">🎭</span><div>
+          <div class="act-name">Sepak Takraw di Fuoco</div>
+          <div class="act-desc">Spettacolo di sport con palla infuocata. Esperienza unica e adrenalinica.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">Gratuito o ingresso minimo</span>
+            <span style="background:#F7F3EE;color:#1A1612;font-size:7px;font-weight:900;padding:2px 8px;">Zona Patong</span>
+          </div>
+        </div></div>
+
+        <div style="font-size:8px;color:rgba(247,243,238,0.4);padding:8px 0 0;font-style:italic;">📌 Per ristoranti e club vedi la sezione "Dove mangiare a Phuket" più in basso</div>
+
+      </div></div>
+    </div>
+  </div>
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">3</span><span class="dm">Gen</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Phi Phi Island — giornata intera</div><div class="day-loc">Phuket · Pickup ore 05:00 · Maya Bay · Viewpoint · Bamboo Island</div><div class="day-tags"><span class="tag tag-s">speciale</span><span class="tag tag-a">avventura</span></div></div><span class="chev-icon">&#8964;</span></div>
+            
+      
+      <div style="background:#1a3300;border-left:4px solid #C8A000;padding:8px 20px;display:flex;align-items:center;gap:10px;"><span style="font-size:14px;">✅</span><div><div style="font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C8A000;">Tour incluso nella tariffa</div><div style="font-size:11px;font-weight:700;color:#F7F3EE;">Phi Phi X-Large — tutto pagato</div></div></div>
+      <div class="day-body"><div class="activity-list">
+        <div class="act"><span class="act-icon">🏖️</span><div><div class="act-name">Phi Phi X-Large — Partenza Anticipata <span class="inc">✓ incluso</span></div><div class="act-desc">⏰ Pickup ore 05:00 dall'hotel. Motoscafo verso Phi Phi Leh: Maya Bay, Laguna di Pileh e Grotta dei Vichinghi. Phi Phi Don: Viewpoint panoramico o relax in spiaggia, snorkeling nel mondo sottomarino di Phi Phi. Bamboo Island con pranzo e snack a bordo. Rientro al molo alle 15:00. Include: transfer, biglietti parco nazionale, colazione, pranzo, snorkeling, guida multilingue.</div></div></div>
+        <div class="act"><span class="act-icon">🏘️</span><div><div class="act-name">Pomeriggio: Phuket Old Town <span style="font-size:.75rem;padding:1px 7px;border:1px solid rgba(45,42,74,.3);color:var(--navy);font-weight:600;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;font-family:Space Mono,monospace;">opzionale</span></div><div class="act-desc">Strade coloniali sino-portoghesi, street art, caffè vintage, edifici storici coloratissimi. Tappa anche al <strong style="color:var(--ink);">Santuario Jui Tui</strong> (tempio cinese-taoista storico) e <strong style="color:var(--ink);">Thanon Talang</strong> (la via più fotografata della città vecchia). 🚗 Grab ~20 min · ~100฿ · Gratuito · 👗 rispettoso per il tempio.</div></div></div>
+        <div class="act"><span class="act-icon">🛍️</span><div><div class="act-name">Sera: Lard Yai Sunday Market <span style="font-size:.75rem;padding:1px 7px;border:1px solid rgba(45,42,74,.3);color:var(--navy);font-weight:600;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;font-family:Space Mono,monospace;">opzionale</span></div><div class="act-desc">Il 3 gennaio è domenica ✓ — il mercato della domenica sera di Phuket Town, il più animato. Strade illuminate, street food autentico, artigianato locale. Dopo Old Town sei già lì. 🚗 Grab ~20 min · ~100฿ dall'hotel · Gratuito entrare.</div></div></div>
+      </div></div></div>
+      </div>
+      
+      
+    
+  
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">4</span><span class="dm">Gen</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Mattina relax · Pomeriggio elefanti 🐘</div><div class="day-loc">Phuket · Spiaggia · Hidden Forest Elephant · Sera libera</div><div class="day-tags"><span class="tag tag-r">relax</span><span class="tag tag-a">avventura</span></div></div><span class="chev-icon">&#8964;</span></div>
+      <div class="day-body"><div class="activity-list">
+        <div class="act"><span class="act-icon">🌅</span><div>
+          <div class="act-name">Mattina libera — Relax in spiaggia</div>
+          <div class="act-desc">Nessun programma. Scegli tra:</div>
+          <div style="display:flex;flex-direction:column;gap:4px;margin-top:6px;">
+            <div style="font-size:.8rem;color:var(--ink-light);">→ <strong style="color:var(--ink);">Kata Beach</strong> — tranquilla, ideale per relax · 🚗 Grab ~15 min · ~80฿</div>
+            <div style="font-size:.8rem;color:var(--ink-light);">→ <strong style="color:var(--ink);">Karon Beach</strong> — lunga, meno affollata · 🚗 Grab ~15 min · ~80฿</div>
+            <div style="font-size:.8rem;color:var(--ink-light);">→ <strong style="color:var(--ink);">Nai Harn Beach</strong> — una delle più belle del sud · 🚗 Grab ~25 min · ~120฿</div>
+          </div>
+        </div></div>
+        <div class="act"><span class="act-icon">🐘</span><div>
+          <div class="act-name">Pomeriggio: Hidden Forest Elephant Sanctuary <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;vertical-align:middle;">✅ GIÀ PAGATO</span></div>
+          <div class="act-desc">Santuario etico nella giungla — nessun elefante cavalcato. Tour a piedi con alimentazione, bagno nel fango, natura incontaminata. <strong style="color:var(--ink);">⚠️ Prenotare online in anticipo.</strong></div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;">
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">✅ GIÀ PAGATO</span>
+            <span style="background:#A0AACC;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">🚗 Grab ~30 min · ~150฿</span>
+            <span style="background:#2D2A4A;color:#fff;font-size:7px;font-weight:900;padding:2px 8px;">⚠️ Prenotare online</span>
+            <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">👕 Abbigliamento comodo</span>
+          </div>
+
+          <!-- INFO TRASPORTO HIDDEN FOREST -->
+          <div style="margin-top:12px;background:#0d2200;border-left:3px solid #00C040;border-radius:6px;padding:12px 16px;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#00C040;margin-bottom:8px;">🚐 Info trasporto · Hidden Forest</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+
+              <div style="display:flex;gap:8px;align-items:flex-start;">
+                <span style="font-size:12px;flex-shrink:0;">📍</span>
+                <div style="font-size:11px;color:#C8E6B0;line-height:1.4;"><strong style="color:#E0F5D0;">Pickup:</strong> Dall'hotel — farsi trovare in reception ben visibili per l'autista</div>
+              </div>
+
+              <div style="display:flex;gap:8px;align-items:flex-start;">
+                <span style="font-size:12px;flex-shrink:0;">🕐</span>
+                <div style="font-size:11px;color:#C8E6B0;line-height:1.4;"><strong style="color:#E0F5D0;">Orario:</strong> Trasporto condiviso — fascia <strong style="color:#FFD700;">12:15–12:45</strong>. Trovarsi in reception ben visibili per l'autista.</div>
+              </div>
+
+              <div style="display:flex;gap:8px;align-items:flex-start;">
+                <span style="font-size:12px;flex-shrink:0;">👟</span>
+                <div style="font-size:11px;color:#C8E6B0;line-height:1.4;"><strong style="color:#E0F5D0;">Scarpe:</strong> Sneakers o sandali chiusi. In stagione secca va bene tutto — evitare scarpe nuove perché potrebbe esserci fango.</div>
+              </div>
+
+              <div style="display:flex;gap:8px;align-items:flex-start;">
+                <span style="font-size:12px;flex-shrink:0;">🧴</span>
+                <div style="font-size:11px;color:#C8E6B0;line-height:1.4;"><strong style="color:#E0F5D0;">Borraccia:</strong> Portare borraccia riutilizzabile — ricarica gratuita in loco. Niente plastica monouso.</div>
+              </div>
+
+              <div style="display:flex;gap:8px;align-items:flex-start;">
+                <span style="font-size:12px;flex-shrink:0;">📱</span>
+                <div style="font-size:11px;color:#C8E6B0;line-height:1.4;"><strong style="color:#E0F5D0;">Assistenza:</strong> WhatsApp / Tel <a href="https://wa.me/66922965612" target="_blank" style="color:#00C040;font-weight:700;">+66 92 296 5612</a></div>
+              </div>
+
+            </div>
+          </div>
+
+        </div></div>
+
+      </div></div>
+    </div>
+  </div>
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">5</span><span class="dm">Gen</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Baia di Phang Nga — 6 isole</div><div class="day-loc">Phuket · Pickup ore 05:00 · Koh Panyee · James Bond Island · Hong Island</div></div><span class="chev-icon">&#8964;</span></div>
+      
+      
+      <div style="background:#1a3300;border-left:4px solid #C8A000;padding:8px 20px;display:flex;align-items:center;gap:10px;"><span style="font-size:14px;">✅</span><div><div style="font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C8A000;">Tour incluso nella tariffa</div><div style="font-size:11px;font-weight:700;color:#F7F3EE;">James Bond & Beyond — tutto pagato</div></div></div>
+      <div class="day-body"><div class="activity-list">
+        <div class="act"><span class="act-icon">🚤</span><div><div class="act-name">James Bond & Beyond — Partenza Anticipata <span class="inc">✓ incluso</span></div><div class="act-desc">⏰ Pickup ore 05:00 dall'hotel. Motoscafo verso la Baia di Phang Nga. Esplorazione delle grotte calcaree. James Bond Island senza folla. Canoa tra mangrovie e grotte naturali. Koh Panyee — villaggio su palafitte con pranzo thai incluso. Samet Nangshe Viewpoint con vista mozzafiato sulla baia. Rientro alle 15:00. Include: transfer, biglietti parco nazionale, colazione, pranzo, canoa, guida multilingue.</div></div>
+      </div></div>
+    </div></div>
+      <div class="day-body-placeholder"><div class="day-tags"><span class="tag tag-s">speciale</span><span class="tag tag-a">avventura</span></div></div><span class="chev-icon">&#8964;</span></div>
+            
+      
+      
+      
+      
+  
+
+  <div class="phase-header"><div class="phase-line"></div><div class="phase-title">Fase 3 — Bangkok · 6–10 gen</div><div class="phase-line"></div></div>
+<!-- PHUKET FOOD & NIGHTLIFE GUIDE -->
+<div style="background:var(--cream-dark);border-top:2px solid var(--red);border-bottom:2px solid rgba(247,243,238,0.1);padding:3rem 2rem;margin:0;">
+  <div style="max-width:900px;margin:0 auto;">
+    <p class="section-label" style="color:var(--red);">Guida pratica · Phuket</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;font-style:italic;color:var(--ink);line-height:1.1;margin-bottom:1rem;">Dove mangiare,<br><em style="color:var(--red);">dove uscire a Phuket</em></h2>
+    <div class="divider"></div>
+
+    <!-- DOVE MANGIARE -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:2rem;">
+
+      <div style="background:var(--cream);padding:1.5rem;border-top:2px solid var(--red);">
+        <div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:12px;">🍜 Vicino all'hotel · Bangla Road</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Baan Pad Thai</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Il miglior pad thai della zona. Economico e autentico. 🚶 5 min · ~100฿</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Go Lek Restaurant</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Ristorantino locale, cucina thai autentica. 🚶 7 min · ~150฿</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Ah Hong Seafood & Thai Food</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Pesce fresco, gamberi, granchi. Ottimo rapporto qualità prezzo. 🚶 10 min · ~200-400฿</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">No.6 Restaurant</div>
+        <div style="font-size:9px;color:var(--ink-light);">Cucina thai e internazionale. Popolare tra i turisti. 🚶 10 min · ~200฿</div>
+      </div>
+
+      <div style="background:var(--cream);padding:1.5rem;border-top:2px solid var(--red);">
+        <div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:12px;">🌙 Mercati e Street Food</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Malin Plaza Night Market</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Mercato serale vicino Patong. Street food, bancarelle, prezzi locali. Aperto ogni sera. 🚶 15 min · gratuito entrare</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Lard Yai Sunday Market — Phuket Town</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Solo domenica sera (3 gen ✓). Strade coloniali, cibo autentico, artigianato. 🚗 Grab ~20 min · ~100฿</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Night Food Market Kata</div>
+        <div style="font-size:9px;color:var(--ink-light);">Mercato serale a Kata Beach. Street food di qualità in zona più tranquilla. 🚗 Grab ~15 min · ~80฿</div>
+      </div>
+
+      <div style="background:var(--cream);padding:1.5rem;border-top:2px solid var(--red);">
+        <div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:12px;">🍽️ Cosa mangiare — Piatti tipici</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px;">Pad Thai</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:6px;">Noodle di riso con gamberi, uovo, germogli e arachidi. Il piatto nazionale.</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px;">Tom Yum Goong</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:6px;">Zuppa piccante con gamberi, lemongrass e lime. Sapore intenso.</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px;">Massaman Curry</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:6px;">Curry dolce con latte di cocco, patate e arachidi. Meno piccante.</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px;">Mango Sticky Rice</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:6px;">Riso glutinoso con latte di cocco e mango fresco. Il dessert thai per eccellenza.</div>
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px;">Som Tum</div>
+        <div style="font-size:9px;color:var(--ink-light);">Insalata di papaya verde piccante. Fresca e leggera.</div>
+      </div>
+
+    </div>
+
+    <!-- CLUB E VITA NOTTURNA -->
+    <div style="border-top:1px solid rgba(247,243,238,0.1);padding-top:1.5rem;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:1rem;">🎉 Club e Vita Notturna</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+
+        <div style="background:var(--cream);padding:1.2rem;">
+          <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Bangla Road</div>
+          <div style="font-size:9px;color:var(--ink-light);margin-bottom:5px;">La strada più iconica. Locali, musica live, artisti di strada, go-go bar. Gratuito · 🚶 2 min</div>
+          <span style="background:#A51931;color:#fff;font-size:7px;font-weight:900;padding:2px 8px;">Capodanno 31 dic</span>
+        </div>
+
+        <div style="background:var(--cream);padding:1.2rem;">
+          <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Yona Beach Club</div>
+          <div style="font-size:9px;color:var(--ink-light);margin-bottom:5px;">Piscina a sfioro, DJ set, cocktail, vista mare. Beach club premium. · 🚗 Grab ~15 min</div>
+          <span style="background:#FFD700;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">Consumazione minima ~500฿</span>
+          <span style="background:#2D2A4A;color:#fff;font-size:7px;font-weight:900;padding:2px 8px;margin-left:3px;">⚠️ Prenotare</span>
+        </div>
+
+        <div style="background:var(--cream);padding:1.2rem;">
+          <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Kee Sky Lounge Rooftop</div>
+          <div style="font-size:9px;color:var(--ink-light);margin-bottom:5px;">Rooftop bar con vista su Patong. Cocktail e tramonto. Vicinissimo all'hotel. · 🚶 10 min</div>
+          <span style="background:#FFD700;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">Cocktail ~350-500฿</span>
+          <span style="background:#A51931;color:#fff;font-size:7px;font-weight:900;padding:2px 8px;margin-left:3px;">👗 Smart casual</span>
+        </div>
+
+        <div style="background:var(--cream);padding:1.2rem;">
+          <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Sepak Takraw di Fuoco</div>
+          <div style="font-size:9px;color:var(--ink-light);margin-bottom:5px;">Spettacolo di sport con palla infuocata. Esperienza unica e adrenalinica. · zona Patong</div>
+          <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">Gratuito o ingresso minimo</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">6</span><span class="dm">Gen</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Volo Phuket → Bangkok · Prima serata</div><div class="day-loc">HKT → BKK · Arrivo tarda mattinata · Pomeriggio libero · Cena</div><div class="day-tags"><span class="tag tag-t">transfer</span><span class="tag tag-r">relax</span></div></div><span class="chev-icon">&#8964;</span></div>
+      <div class="day-body"><div class="activity-list">
+        <div class="act"><span class="act-icon">✈️</span><div><div class="act-name">Volo interno Phuket → Bangkok <span class="inc">✓ incluso</span></div><div class="act-desc">~1h15 di volo. Arrivo a Bangkok in tarda mattinata. Check-in hotel · Khao San Road.</div></div></div>
+        <div class="act"><span class="act-icon">🏙️</span><div><div class="act-name">Pomeriggio — Visita opzionale</div><div class="act-desc">Scegli in base all'energia del gruppo dopo il viaggio.</div>
+          <div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;">
+            <div style="font-size:.8rem;color:var(--ink-light);">→ 🏰 Wat Ratchanatdaram — Castello di Metallo · <strong style="color:var(--ink);">gratuito</strong> · 🚶 15 min a piedi · 👗 spalle e ginocchia coperte</div>
+            <div style="font-size:.8rem;color:var(--ink-light);">→ 🌌 Wat Paknam — "un universo dentro un tempio" · <strong style="color:var(--ink);">gratuito</strong> · 🚗 Grab ~25 min · 👗 spalle e ginocchia coperte</div>
+            <div style="font-size:.8rem;color:var(--ink-light);">→ 🏘️ Talat Noi — quartiere cinese antico, vicoli, street art · <strong style="color:var(--ink);">gratuito</strong> · 🚗 Grab ~15 min · 👕 abbigliamento libero</div>
+          </div>
+          <div style="margin-top:6px;"><span style="font-size:.75rem;padding:1px 7px;background:rgba(200,160,0,.15);color:#C8A000;font-weight:700;letter-spacing:.05em;border:1px solid rgba(200,160,0,.3);vertical-align:middle;">👕 Abbigliamento libero</span></div>
+        </div></div>
+        <div class="act"><span class="act-icon">🍜</span><div><div class="act-name">Sera: Chinatown / Jodd Fairs / Asiatique</div><div class="act-desc">Chinatown — Yaowarat Road con granchi e neon iconici · Jodd Fairs — mercato serale moderno · Asiatique — mercato sul fiume scenografico. Tutti gratuiti entrare · cena ~8-15€ · mancia 20-50 baht apprezzata.</div></div></div>
+        <div class="act"><span class="act-icon">🍸</span><div><div class="act-name">Rooftop — Opzione serata <span style="font-size:.75rem;padding:1px 7px;border:1px solid rgba(165,25,49,.3);color:var(--red);font-weight:600;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;font-family:Space Mono,monospace;">da valutare</span></div><div class="act-desc">Lebua Sky Bar (63° piano) · Tichuca Rooftop (46° piano, albero luminoso). Cocktail ~500-900 baht. <strong style="color:var(--ink);">Smart casual — no infradito, no pantaloncini.</strong></div></div></div>
+      </div></div>
+    </div>
+  </div>
+
+
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">7</span><span class="dm">Gen</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Tour Ayutthaya + Bang Pa In 🏛️</div><div class="day-loc">Bangkok · UNESCO · Palazzo Estivo dei Re · Pickup ore 07:00</div><div class="day-tags"><span class="tag tag-a">avventura</span><span class="tag tag-s">speciale</span></div></div><span class="chev-icon">&#8964;</span></div>
+            
+      
+      <div style="background:#1a3300;border-left:4px solid #C8A000;padding:8px 20px;display:flex;align-items:center;gap:10px;"><span style="font-size:14px;">✅</span><div><div style="font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C8A000;">Tour incluso nella tariffa</div><div style="font-size:11px;font-weight:700;color:#F7F3EE;">Ayutthaya + Bang Pa In — tutto pagato</div></div></div>
+      <div class="day-body"><div class="activity-list">
+        <div class="act"><span class="act-icon">📍</span><div><div class="act-name">Pickup in lobby ore 07:00 (07:00–07:15)</div><div class="act-desc">Tour di gruppo. Il driver raccoglie i passeggeri da hotel a hotel. Drop off a Khao San Road al rientro.</div><div style="margin-top:6px;"><span style="font-size:.75rem;padding:1px 7px;background:rgba(165,25,49,.15);color:var(--red);font-weight:700;letter-spacing:.05em;border:1px solid rgba(165,25,49,.3);vertical-align:middle;">👗 Coprente obbligatorio</span> <span style="font-size:.75rem;color:var(--ink-light);">Camicia con maniche · pantaloni lunghi · no leggings · no trasparenze</span></div></div></div>
+        <div class="act"><span class="act-icon">🏛️</span><div><div class="act-name">Ayutthaya — Patrimonio UNESCO <span class="inc">✓ incluso</span></div><div class="act-desc">Rovine dell'antica capitale del regno del Siam (1350–1767). Wat Phra Mahathat con la testa del Buddha nelle radici degli alberi. Tutte le entrate incluse.</div></div></div>
+        <div class="act"><span class="act-icon">🏰</span><div><div class="act-name">Bang Pa In — Palazzo Estivo dei Re <span class="inc">✓ incluso</span></div><div class="act-desc">La residenza estiva dei Re della Thailandia — palazzi in stili thai, cinese, italiano e vittoriano. Biglietti inclusi.</div></div></div>
+        <div class="act"><span class="act-icon">🍱</span><div><div class="act-name">Pranzo leggero <span class="inc">✓ incluso</span></div><div class="act-desc">Pranzo incluso nel tour. Le bevande sono a carico del partecipante.</div></div></div>
+        <div class="act"><span class="act-icon">🌆</span><div><div class="act-name">Rientro Khao San Road ~17:00</div><div class="act-desc">Sera libera — Khao San Road, Soi Rambuttri o Pak Khlong Talat (mercato dei fiori 24h).</div></div></div>
+        <div class="act"><span class="act-icon">🍸</span><div><div class="act-name">Sera: Skybar <span class="ninc">✗ escluso</span> <span style="font-size:.75rem;padding:1px 7px;border:1px solid rgba(165,25,49,.3);color:var(--red);font-weight:600;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;font-family:Space Mono,monospace;">da valutare</span></div><div class="act-desc">Cocktail a 240 metri con vista panoramica su tutta Bangkok. Lebua Sky Bar (63° piano) o Tichuca Rooftop (46° piano). Smart casual — no infradito.</div></div></div>
+      </div></div></div>
+      </div>
+      
+      
+    
+  
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">8</span><span class="dm">Gen</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Tour Privato: Maeklong · Mercati · Dragon Temple 🐉</div><div class="day-loc">Bangkok · Railway Market · Damnoen Saduak · Wat Samphran · Pickup ore 07:00</div><div class="day-tags"><span class="tag tag-a">avventura</span><span class="tag tag-s">speciale</span></div></div><span class="chev-icon">&#8964;</span></div>
+            
+      
+      <div style="background:#1a3300;border-left:4px solid #C8A000;padding:8px 20px;display:flex;align-items:center;gap:10px;"><span style="font-size:14px;">✅</span><div><div style="font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C8A000;">Tour incluso nella tariffa</div><div style="font-size:11px;font-weight:700;color:#F7F3EE;">Maeklong + Mercati + Dragon Temple — tutto pagato</div></div></div>
+      <div class="day-body"><div class="activity-list">
+        <div class="act"><span class="act-icon">📍</span><div><div class="act-name">Pickup in lobby ore 07:00 — Minivan privato + guida autorizzata</div><div class="act-desc">Tour privato per 4 persone. Canary Travel / Chan Holland.</div><div style="margin-top:6px;"><span style="font-size:.75rem;padding:1px 7px;background:rgba(200,160,0,.15);color:#C8A000;font-weight:700;letter-spacing:.05em;border:1px solid rgba(200,160,0,.3);vertical-align:middle;">👕 Abbigliamento libero</span> <span style="font-size:.75rem;color:var(--ink-light);">No templi oggi · pantaloncini ok ma non troppo corti · scarpe comode</span></div></div></div>
+        <div class="act"><span class="act-icon">🚂</span><div><div class="act-name">Maeklong Railway Market <span class="inc">✓ incluso</span></div><div class="act-desc">Il mercato costruito sui binari — il treno passa in mezzo a frutta, verdura e tende ogni giorno.</div></div></div>
+        <div class="act"><span class="act-icon">🌳</span><div><div class="act-name">Wat Bang Kung <span class="inc">✓ incluso</span></div><div class="act-desc">Il tempio interamente avvolto dalle radici e dai rami di un albero gigantesco.</div></div></div>
+        <div class="act"><span class="act-icon">⛵</span><div><div class="act-name">Mercato galleggiante Damnoen Saduak — longtail boat privata ~1 ora <span class="inc">✓ incluso</span></div><div class="act-desc">Longtail boat privata tra i canali del mercato galleggiante più famoso della Thailandia.</div></div></div>
+        <div class="act"><span class="act-icon">🍱</span><div><div class="act-name">Pranzo in ristorante locale (budget 250 baht/persona) <span class="inc">✓ incluso</span></div><div class="act-desc">Pranzo incluso vicino al mercato galleggiante. Le bevande sono a carico del partecipante.</div></div></div>
+        <div class="act"><span class="act-icon">🐉</span><div><div class="act-name">Dragon Temple — Wat Samphran <span class="inc">✓ incluso</span></div><div class="act-desc">Il suggestivo tempio avvolto da un drago lungo 80 metri.</div></div></div>
+        <div class="act"><span class="act-icon">🏛️</span><div><div class="act-name">Phra Pathom Chedi <span class="inc">✓ incluso</span></div><div class="act-desc">La pagoda più grande del Sud-Est asiatico — simbolo ufficiale della provincia di Nakhon Pathom.</div></div></div>
+        <div class="act"><span class="act-icon">🚢</span><div><div class="act-name">Sera: Crociera di lusso 5★ sul Chao Phraya <span class="ninc">✗ escluso</span> <span style="font-size:.75rem;padding:1px 7px;border:1px solid rgba(165,25,49,.3);color:var(--red);font-weight:600;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;font-family:Space Mono,monospace;">da valutare</span></div><div class="act-desc">Cena a bordo con vista sui templi illuminati di notte. Il modo più elegante per salutare Bangkok dall'acqua.</div></div></div>
+      </div></div></div>
+      </div>
+      
+      
+    
+  
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">9</span><span class="dm">Gen</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Tour Privato: Grand Palace · Templi · Muay Thai 🥊</div><div class="day-loc">Bangkok · Minivan privato · Guida autorizzata · Pickup ore 08:15</div><div class="day-tags"><span class="tag tag-a">avventura</span><span class="tag tag-s">speciale</span></div></div><span class="chev-icon">&#8964;</span></div>
+            
+      
+      <div style="background:#1a3300;border-left:4px solid #C8A000;padding:8px 20px;display:flex;align-items:center;gap:10px;"><span style="font-size:14px;">✅</span><div><div style="font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C8A000;">Tour incluso nella tariffa</div><div style="font-size:11px;font-weight:700;color:#F7F3EE;">Grand Palace + Templi — tutto pagato</div></div></div>
+      <div class="day-body"><div class="activity-list">
+        <div class="act"><span class="act-icon">📍</span><div><div class="act-name">Pickup in lobby ore 08:15 — Minivan privato + guida autorizzata</div><div class="act-desc">Tour privato per 4 persone.</div><div style="margin-top:6px;"><span style="font-size:.75rem;padding:1px 7px;background:rgba(165,25,49,.15);color:var(--red);font-weight:700;letter-spacing:.05em;border:1px solid rgba(165,25,49,.3);vertical-align:middle;">👗 Coprente obbligatorio</span> <span style="font-size:.75rem;color:var(--ink-light);">Mattina: spalle e ginocchia coperte per i templi</span></div><div style="margin-top:4px;"><span style="font-size:.75rem;padding:1px 7px;background:rgba(40,100,60,.15);color:#40A050;font-weight:700;letter-spacing:.05em;border:1px solid rgba(40,100,60,.3);vertical-align:middle;">👕 Porta un ricambio</span> <span style="font-size:.75rem;color:var(--ink-light);">Porta un cambio casual in borsa per il Muay Thai serale</span></div></div></div>
+        <div class="act"><span class="act-icon">🏯</span><div><div class="act-name">Grand Palace + Buddha di Smeraldo <span class="inc">✓ incluso</span></div><div class="act-desc">Il Palazzo Reale sfavillante di ori e marmi preziosi, costruito nel 1782. Il tempio del Buddha di Smeraldo — il più sacro della Thailandia.</div></div></div>
+        <div class="act"><span class="act-icon">🛕</span><div><div class="act-name">Wat Pho — Buddha Sdraiato 46m <span class="inc">✓ incluso</span></div><div class="act-desc">Il Buddha sdraiato lungo 46 metri. La famosa scuola di massaggi tradizionali thai.</div></div></div>
+        <div class="act"><span class="act-icon">⛵</span><div><div class="act-name">Wat Arun — Tempio dell'Alba <span class="inc">✓ incluso</span></div><div class="act-desc">Le guglie rivestite di porcellana sul fiume Chao Phraya.</div></div></div>
+        <div class="act"><span class="act-icon">✨</span><div><div class="act-name">Wat Benchamabopit + Golden Mount + Wat Trimit <span class="inc">✓ incluso</span></div><div class="act-desc">Marmo di Carrara · Panorama su Bangkok · Buddha d'Oro massiccio da 5 tonnellate. Tutte le entrate incluse.</div></div></div>
+        <div class="act"><span class="act-icon">🍜</span><div><div class="act-name">Pranzo in ristorante locale <span class="ninc">✗ escluso</span></div><div class="act-desc">Possibilità di fermarsi lungo il percorso — a carico del partecipante.</div></div></div>
+        <div class="act"><span class="act-icon">🥊</span><div><div class="act-name">Sera ore 18:00: Muay Thai — Rajadamnern Stadium <span class="inc">✓ incluso</span></div><div class="act-desc">Lo stadio più storico di Bangkok, fondato nel 1945. Combattimenti professionistici di boxe thailandese. Già pagato — non è da valutare.</div></div></div>
+      </div></div></div>
+      </div>
+      
+      
+    
+  
+
+  <div class="day-row" onclick="tog(this)">
+    <div class="day-num-col"><span class="dn">10</span><span class="dm">Gen</span></div>
+    <div class="day-main">
+      <div class="day-header-row"><div><div class="day-title-text">Giornata libera + Volo di rientro ✈️</div><div class="day-loc">Bangkok · Lumphini · Chatuchak · Suvarnabhumi Airport</div><div class="day-tags"><span class="tag tag-r">relax</span><span class="tag tag-t">transfer</span></div></div><span class="chev-icon">&#8964;</span></div>
+      <div class="day-body"><div class="activity-list">
+        <div class="act"><span class="act-icon">🦎</span><div><div class="act-name">Lumphini Park — Varani giganti</div><div class="act-desc">Il grande parco verde di Bangkok. Varani che camminano liberamente. Gratuito.</div></div></div>
+        <div class="act"><span class="act-icon">🛍️</span><div><div class="act-name">Chatuchak Weekend Market</div><div class="act-desc">Domenica ✓ — uno dei mercati più grandi del mondo. Street food, vintage, souvenir. Gratuito entrare.</div></div></div>
+        <div class="act"><span class="act-icon">💆</span><div><div class="act-name">Massaggio thai finale</div><div class="act-desc">Ultimo massaggio prima del volo. ~300-400 baht (~10€). Consiglio: <a href="https://www.instagram.com/bradburymassageand" target="_blank" style="color:var(--red);border-bottom:1px solid rgba(165,25,49,.3);">Bradbury Massage</a> — massaggio tradizionale thai di qualità.</div></div></div>
+        <div class="act"><span class="act-icon">✈️</span><div><div class="act-name">Airport Rail Link → Suvarnabhumi</div><div class="act-desc">Da Phaya Thai Station, 30 minuti. Check-in almeno 3 ore prima. Arrivederci Thailandia 🙏</div></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- RIQUADRO BANGKOK FOOD -->
+<div style="background:var(--cream-dark);border-top:2px solid var(--red);border-bottom:2px solid rgba(26,22,18,0.1);padding:3rem 2rem;margin:0;">
+  <div style="max-width:900px;margin:0 auto;">
+    <p class="section-label" style="color:var(--red);">Guida pratica · Bangkok</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;font-style:italic;color:var(--ink);line-height:1.1;margin-bottom:1rem;">Dove mangiare,<br><em style="color:var(--red);">dove uscire a Bangkok</em></h2>
+    <div class="divider"></div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:2rem;">
+
+      <!-- MERCATI STORICI -->
+      <div style="background:var(--cream);padding:1.5rem;border-top:2px solid var(--red);">
+        <div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:12px;">🌙 Mercati leggendari</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Yaowarat Road — Chinatown</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Neon rossi, granchi al burro, zuppa di squalo, crostacei enormi. Il posto più iconico per mangiare di notte a Bangkok. 🚗 Grab ~20 min · sera dalle 18</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Jodd Fairs DanNeramit</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Il mercato serale più trendy di Bangkok — illuminazioni, cibo fusion, birra artigianale, musica. Super instagrammabile ma autentico. 🚗 Grab ~15 min · aperto ogni sera</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Rot Fai Market (Train Market)</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Mercato vintage + street food + bar dentro vagoni ferroviari. Atmosfera unica, anni '70-'80 thai. 🚗 Grab ~25 min · giovedì-domenica</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Chatuchak Weekend Market</div>
+        <div style="font-size:9px;color:var(--ink-light);">Il più grande mercato d'Asia — 15.000 bancarelle. Street food ovunque, vintage, piante, oggetti bizzarri. 🚗 Grab ~30 min · solo sabato e domenica</div>
+      </div>
+
+      <!-- STREET FOOD PARTICOLARI -->
+      <div style="background:var(--cream);padding:1.5rem;border-top:2px solid var(--red);">
+        <div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:12px;">🍜 Street food da non perdere</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Jay Fai ⭐ Michelin</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">La signora con gli occhiali da sci che cucina su wok a fuoco vivo. Stella Michelin dal 2018. Pad kra pao e omelette di granchio. <strong style="color:var(--red);">Prenotare obbligatorio</strong>. 🚶 Khao San Road · ~800฿</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Thip Samai — Pad Thai originale</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Considerato il miglior pad thai di Bangkok dal 1966. Coda fuori, vale l'attesa. 🚗 Grab ~15 min · ~100฿ · aperto fino alle 2am</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Boat Noodles — Canal Road</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Spaghettini in brodo scuro con sangue di maiale — suona strano, è straordinario. Porzioni piccole, si ordinano a ripetizione. ~20฿ a ciotola.</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Or Tor Kor Market</div>
+        <div style="font-size:9px;color:var(--ink-light);">Il mercato dei frutti esotici più pulito di Bangkok. Dragonfruit nera, durian selezionato, mango in ogni varietà. 🚗 Grab ~30 min · mattina</div>
+      </div>
+
+      <!-- ROOFTOP & LOCALI STRANI -->
+      <div style="background:var(--cream);padding:1.5rem;border-top:2px solid var(--red);">
+        <div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:12px;">🌆 Rooftop & locali insoliti</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Octave Rooftop — Marriott Sukhumvit</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Vista a 360° su Bangkok dal 45° piano. Meno turistico di altri, prezzi ok. Cocktail ~400฿. 🚗 Grab ~20 min · dalle 17</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Vertigo & Moon Bar — Banyan Tree</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Il rooftop più alto e scenografico di Bangkok — 61° piano, vista sullo skyline. <strong style="color:var(--red);">Il posto per l'ultima serata.</strong> Cocktail ~600฿. 👗 Smart casual</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Iron Fairies — Bar nel sotterraneo</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:8px;">Bar nascosto in un garage decorato con migliaia di fate di ferro. Live jazz, cocktail artigianali, atmosfera da film fantasy. 🚗 Grab ~20 min · Thonglor</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Maggie Choo's</div>
+        <div style="font-size:9px;color:var(--ink-light);">Speakeasy anni '30 sotterraneo, dentro un ex caveau bancario. Cocktails, swing music, hostess in qi-pao. Uno dei bar più particolari d'Asia. 🚗 Grab ~20 min</div>
+      </div>
+
+      <!-- PIATTI TIPICI BANGKOK -->
+      <div style="background:var(--cream);padding:1.5rem;border-top:2px solid var(--red);">
+        <div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:12px;">🍽️ Da ordinare a Bangkok</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px;">Pad Kra Pao</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:6px;">Maiale o pollo saltato col basilico thai. Il piatto più popolare tra i locali. Con uovo fritto sopra: obbligatorio.</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px;">Khao Man Gai</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:6px;">Riso bollito nel brodo di pollo con pollo bollito. Semplicissimo, perfetto. Il comfort food di Bangkok — 50฿.</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px;">Guay Tiew Reua (Boat Noodles)</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:6px;">Zuppa di noodles scura con sangue, erbe e carne. Tradizione dei canali di Bangkok.</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px;">Mango Sticky Rice</div>
+        <div style="font-size:9px;color:var(--ink-light);margin-bottom:6px;">Il dessert non negoziabile. Versione bangkok: mango Nam Dok Mai, il più dolce.</div>
+
+        <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:2px;">Roti con banana e Nutella</div>
+        <div style="font-size:9px;color:var(--ink-light);">Piadina thai fritta con banana, latte condensato e Nutella. Sullo stile di un crepe ma molto meglio. ~40฿ dai carretti notturni.</div>
+      </div>
+
+    </div>
+
+    <!-- CROCIERA CHAO PHRAYA LUSSO -->
+    <div style="border-top:1px solid rgba(26,22,18,0.1);padding-top:1.5rem;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:1rem;">🛳️ Crociera di lusso — Chao Phraya</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+
+        <div style="background:var(--cream);padding:1.2rem;">
+          <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Manohra Cruises</div>
+          <div style="font-size:9px;color:var(--ink-light);margin-bottom:5px;">Barca in teak tradizionale thailandese, cena gourmet, musica live, skyline di Bangkok di notte. L'esperienza più romantica e autentica. ~90€/persona</div>
+          <span style="background:#2D2A4A;color:#fff;font-size:7px;font-weight:900;padding:2px 8px;">👗 Smart elegant</span>
+          <span style="background:#FFD700;color:#000;font-size:7px;font-weight:900;padding:2px 8px;margin-left:3px;">Prenotare</span>
+        </div>
+
+        <div style="background:var(--cream);padding:1.2rem;">
+          <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Riverside Terrace — Mandarin Oriental</div>
+          <div style="font-size:9px;color:var(--ink-light);margin-bottom:5px;">Cena sul fiume nel terrazzo dell'hotel più leggendario di Bangkok. White tablecloth, vista mozzafiato sul tempio dell'alba. ~60-80€/persona</div>
+          <span style="background:#A51931;color:#fff;font-size:7px;font-weight:900;padding:2px 8px;">👗 Elegante</span>
+        </div>
+
+        <div style="background:var(--cream);padding:1.2rem;">
+          <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">Asiatique Night Cruise</div>
+          <div style="font-size:9px;color:var(--ink-light);margin-bottom:5px;">Crociera serale gratuita inclusa con il ticket del mercato Asiatique. Breve ma scenografica. 🚗 Grab ~20 min</div>
+          <span style="background:#00C040;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">Gratuito</span>
+        </div>
+
+        <div style="background:var(--cream);padding:1.2rem;">
+          <div style="font-size:11px;font-weight:700;color:var(--ink);margin-bottom:3px;">White Orchid River Cruise</div>
+          <div style="font-size:9px;color:var(--ink-light);margin-bottom:5px;">Crociera classica con buffet thai illimitato, musica tradizionale, vista sui templi illuminati. ~35€/persona · 2h</div>
+          <span style="background:#FFD700;color:#000;font-size:7px;font-weight:900;padding:2px 8px;">Buffet incluso</span>
+          <span style="background:#2D2A4A;color:#fff;font-size:7px;font-weight:900;padding:2px 8px;margin-left:3px;">👗 Smart casual</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VOLI -->
+<div class="flights-section" id="voli">
+ <div class="flights-inner">
+ <p class="section-label">Voli consigliati</p>
+ <h2 class="section-title" style="font-family:Barlow Condensed,sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;font-style:italic;line-height:1;">Come arrivarci<br><em style="color:var(--red);">e come tornare</em></h2>
+ <div class="divider"></div>
+ <div class="flight-cards">
+ <div class="flight-card">
+ <div class="flight-route">
+ <div class="flight-city"><div class="flight-iata">FCO</div><div class="flight-city-name">Roma Fiumicino</div></div>
+ <div class="flight-arrow">→</div>
+ <div class="flight-city"><div class="flight-iata">HKT</div><div class="flight-city-name">Phuket</div></div>
+ </div>
+ <div class="flight-detail">
+ <div><div class="fd-label">Data</div><div class="fd-val">29 dicembre 2026</div></div>
+ <div style="text-align:right"><div class="fd-label">Scalo tipico</div><div class="fd-val">1 scalo · 21h 45m</div></div>
+ </div>
+ <div class="flight-detail" style="margin-top:.5rem">
+ <div><div class="fd-label">Durata</div><div class="fd-val">~13–16 ore</div></div>
+ <div style="text-align:right"><div class="fd-label">Compagnie</div><div class="fd-val">Confermato</div></div>
+ </div>
+ <div class="flight-note">Partenza 15:10 da Roma Fiumicino (FCO), Terminal 3. Durata totale 21h 45m con 1 scalo. Arrivo 18:55 a Phuket (HKT), Terminal I. Stato: Confermato.</div>
+ </div>
+ <div class="flight-card">
+ <div class="flight-route">
+ <div class="flight-city"><div class="flight-iata">BKK</div><div class="flight-city-name">Bangkok Suvarnabhumi</div></div>
+ <div class="flight-arrow">→</div>
+ <div class="flight-city"><div class="flight-iata">FCO</div><div class="flight-city-name">Roma Fiumicino</div></div>
+ </div>
+ <div class="flight-detail">
+ <div><div class="fd-label">Data</div><div class="fd-val">10 gennaio 2027</div></div>
+ <div style="text-align:right"><div class="fd-label">Aeroporto</div><div class="fd-val">Suvarnabhumi (BKK)</div></div>
+ </div>
+ <div class="flight-detail" style="margin-top:.5rem">
+ <div><div class="fd-label">Durata</div><div class="fd-val">~13–16 ore</div></div>
+ <div style="text-align:right"><div class="fd-label">Check-in</div><div class="fd-val">3 ore prima</div></div>
+ </div>
+ <div class="flight-note">Usare l'Airport Rail Link da Phaya Thai — 30 minuti, 45 baht. Molto più veloce del taxi nel traffico di Bangkok. Partire dall'hotel almeno 4 ore prima del decollo.</div>
+ </div>
+ <div class="flight-card">
+ <div style="margin-bottom:1rem">
+ <div class="fd-label" style="margin-bottom:.5rem">Volo interno incluso nel pacchetto</div>
+ </div>
+ <div class="flight-route">
+ <div class="flight-city"><div class="flight-iata">HKT</div><div class="flight-city-name">Phuket</div></div>
+ <div class="flight-arrow">→</div>
+ <div class="flight-city"><div class="flight-iata">BKK</div><div class="flight-city-name">Bangkok</div></div>
+ </div>
+ <div class="flight-detail">
+ <div><div class="fd-label">Data</div><div class="fd-val">6 gennaio 2027</div></div>
+ <div style="text-align:right"><div class="fd-label">Durata</div><div class="fd-val">~1 ora</div></div>
+ </div>
+ <div class="flight-detail" style="margin-top:.5rem">
+ <div><div class="fd-label">Compagnie</div><div class="fd-val">AirAsia · Bangkok Airways</div></div>
+ 
+ </div>
+ 
+ </div>
+ </div>
+ </div>
+</div>
+
+<!-- BUDGET -->
+<div class="budget-section">
+ <p class="section-label">La quota include</p>
+ <h2 class="section-title" style="font-family:Barlow Condensed,sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;font-style:italic;line-height:1;">Cosa include<br><em style="color:var(--red);">la tariffa</em></h2>
+ <div class="divider"></div>
+ <div class="budget-grid" style="grid-template-columns:repeat(4,1fr);">
+    <div class="budget-item"><div class="budget-cat">Alloggi</div><div class="budget-val">✓</div><div class="budget-sub">mix hotel e guesthouse</div></div>
+    <div class="budget-item"><div class="budget-cat">Escursioni incluse</div><div class="budget-val">✓</div><div class="budget-sub">tutte le escursioni in programma</div></div>
+    <div class="budget-item"><div class="budget-cat">Volo interno</div><div class="budget-val">✓</div><div class="budget-sub">Phuket → Bangkok</div></div>
+    <div class="budget-item"><div class="budget-cat">Organizzazione</div><div class="budget-val">✓</div><div class="budget-sub">logistica e supporto completo</div></div>
+ </div>
+ <div class="budget-total">
+ <div class="budget-total-label">Quota di partecipazione · volo escluso</div>
+ <div class="budget-total-val">1.540 €</div>
+ <div class="budget-total-note">Il volo intercontinentale Roma ↔ Thailandia è a carico di ciascun partecipante.</div>
+ </div>
+
+ <!-- PIANO PAGAMENTI -->
+ <div style="margin-top:2rem;padding:1.75rem 2rem;border:1px solid var(--border);background:var(--cream-dark);">
+   <div style="font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;">Come confermare il posto</div>
+   <div style="font-size:.875rem;color:var(--ink-light);line-height:1.8;">
+     Per bloccare il posto è richiesto un acconto di <strong style="color:var(--ink);">250€</strong> al momento della prenotazione del volo.<br><br>
+     Il restante (1.290€) viene suddiviso in <strong style="color:var(--ink);">3 rate uguali da 430€</strong>:
+   </div>
+   <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:1rem;">
+     <div style="display:flex;gap:.75rem;align-items:center;font-size:.875rem;color:var(--ink-light);">📅 &nbsp;<strong style="color:var(--ink);">10 settembre 2026</strong> — 1ª rata · 430€</div>
+     <div style="display:flex;gap:.75rem;align-items:center;font-size:.875rem;color:var(--ink-light);">📅 &nbsp;<strong style="color:var(--ink);">10 ottobre 2026</strong> — 2ª rata · 430€</div>
+     <div style="display:flex;gap:.75rem;align-items:center;font-size:.875rem;color:var(--ink-light);">📅 &nbsp;<strong style="color:var(--ink);">29 novembre 2026</strong> — 3ª rata · 430€ · saldo finale</div>
+   </div>
+ </div>
+
+ <!-- NON INCLUDE -->
+ <div style="margin-top:1rem;padding:1.75rem 2rem;border:1px solid var(--border);background:var(--cream);">
+   <div style="font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;">La tariffa non include</div>
+   <div style="display:flex;flex-direction:column;gap:.5rem;">
+     <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.875rem;color:var(--ink-light);"><span style="color:var(--red);">—</span> Volo intercontinentale Roma ↔ Thailandia</div>
+     <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.875rem;color:var(--ink-light);"><span style="color:var(--red);">—</span> Pasti e cene non inclusi nei tour dove non espressamente indicato come incluso</div>
+     <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.875rem;color:var(--ink-light);"><span style="color:var(--red);">—</span> Bevande</div>
+     <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.875rem;color:var(--ink-light);"><span style="color:var(--red);">—</span> Transfer in Grab o altri mezzi durante gli spostamenti quotidiani</div>
+     <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.875rem;color:var(--ink-light);"><span style="color:var(--red);">—</span> Mance e spese discrezionali</div>
+     <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.875rem;color:var(--ink-light);"><span style="color:var(--red);">—</span> Attività opzionali non previste nel programma e quelle con badge "non incluso"</div>
+     <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.875rem;color:var(--ink-light);"><span style="color:var(--red);">—</span> Spese personali e acquisti</div>
+     <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.875rem;color:var(--ink-light);"><span style="color:var(--red);">—</span> Assicurazione di viaggio — consiglio <a href="https://www.heymondo.it" target="_blank" style="color:var(--red);border-bottom:1px solid rgba(165,25,49,.3);">Heymondo</a></div>
+   </div>
+ </div>
+</div>
+
+<!-- INFO UTILI -->
+<div class="info-section" id="info">
+ <div class="info-inner">
+ <p class="section-label">Prima di partire</p>
+ <h2 class="section-title" style="font-family:Barlow Condensed,sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;font-style:italic;line-height:1;">Tutto quello<br><em style="color:var(--red);">che devi sapere</em></h2>
+ <div class="divider"></div>
+ <div class="info-grid">
+ <div class="info-card">
+ <div class="info-icon">🛂</div>
+ <div class="info-title">Visti e documenti</div>
+ <div class="info-body">
+ La Thailandia <strong>non richiede il visto</strong> per i cittadini italiani. Il passaporto deve essere integro, con almeno <strong>2 pagine libere</strong> e validità residua di almeno <strong>6 mesi</strong> dall'ingresso.<br><br>
+ <strong>Attenzione:</strong> la legge thai considera reati la presenza di <a href="https://www.viaggiavventurenelmondo.it/articoli/visti-thailandia" target="_blank">tatuaggi con tema buddhista</a> e il possesso della sigaretta elettronica.<br><br>
+ A partire dal 1 maggio 2025, tutti i viaggiatori non thailandesi devono compilare entro 72 ore dall'ingresso il modulo online <strong>Thailand Digital Arrival Card (TDAC)</strong>: <a href="https://tdac.immigration.go.th/arrival-card/#/home" target="_blank">tdac.immigration.go.th</a>. Scaricare la conferma da mostrare alla frontiera.
+ <div class="info-alert">I requisiti indicati valgono per cittadini italiani. I partecipanti di altra nazionalità devono documentarsi autonomamente presso la propria rappresentanza consolare.</div>
+ </div>
+ </div>
+ <div class="info-card">
+ <div class="info-icon">💉</div>
+ <div class="info-title">Vaccinazioni e salute</div>
+ <div class="info-body">
+ Non ci sono vaccinazioni obbligatorie per la Thailandia.<br><br>
+ È consigliata la <strong>profilassi antimalarica</strong> per chi si sposta fuori dalle zone turistiche principali. Nelle isole e a Bangkok il rischio è minimo.<br><br>
+ Consultare il proprio medico almeno 4–6 settimane prima della partenza per eventuali integrazioni vaccinali (epatite A, tifoidea, tetano).
+ <div class="info-alert">Portare sempre con sé un kit base: antidolorifico, antidiarroico, crema solare SPF 50+, repellente per insetti e reintegri salini per i giorni di mare.</div>
+ </div>
+ </div>
+ <div class="info-card">
+ <div class="info-icon">🌍</div>
+ <div class="info-title">Viaggiare sicuri</div>
+ <div class="info-body">
+ Consultare sempre il sito del <strong>Ministero degli Esteri</strong> prima di partire:<br>
+ <a href="https://www.viaggiaresicuri.it" target="_blank">viaggiaresicuri.it</a><br><br>
+ Troverai informazioni aggiornate su sicurezza, clima, sanità, documenti di viaggio, visti e valuta per la Thailandia.<br><br>
+ Il numero di emergenza italiano all'estero è la <strong>Unità di Crisi del MAECI: +39 06 3691</strong>.
+ </div>
+ </div>
+ <div class="info-card">
+ <div class="info-icon">💱</div>
+ <div class="info-title">Soldi e pagamenti</div>
+ <div class="info-body">
+ La valuta è il <strong>Baht Thailandese (THB)</strong>. 1€ ≈ 37–38 baht (verificare al momento del viaggio).<br><br>
+ Prelevare al bancomat locale (commissione <strong>mai in hotel</strong>. Le migliori quotazioni si trovano nelle agenzie SuperRich in città.<br><br>
+ Carta di credito accettata nei resort e ristoranti strutturati. Street food, traghetti e mercati: <strong>solo contanti</strong>. Portare sempre banconote piccole (20, 50, 100 baht).
+ </div>
+ </div>
+ <div class="info-card">
+ <div class="info-icon">📱</div>
+ <div class="info-title">Connettività e app utili</div>
+ <div class="info-body">
+ SIM locale: acquistare all'aeroporto di Phuket (. Operatori consigliati: DTAC, TrueMove, AIS.<br><br>
+ <strong>App indispensabili:</strong><br>
+ — <strong>Grab</strong>: taxi e consegne<br>
+ — <strong>Google Maps</strong>: funziona offline<br>
+ — <strong>XE Currency</strong>: cambio valute<br>
+ — <strong>Google Translate</strong>: con fotocamera per menù
+ </div>
+ </div>
+ <div class="info-card">
+ <div class="info-icon">🌤️</div>
+ <div class="info-title">Clima e cosa portare</div>
+ <div class="info-body">
+ Fine dicembre–gennaio è la <strong>stagione secca</strong> nel Mar delle Andamane: il periodo migliore dell'anno. Temperature 28–34°C, pochissima pioggia, mare calmo e visibilità subacquea eccellente.<br><br>
+ A Bangkok qualche grado in meno la sera (~24°C) — portare un golf leggero. Nei templi spalle e gambe coperte sono obbligatorie.
+ </div>
+ </div>
+ </div>
+ </div>
+</div>
+
+
+
+<section id="zaino">
+<div style="background:var(--cream-dark);padding:4rem 2rem;">
+  <div style="max-width:900px;margin:0 auto;">
+    <p class="section-label">Preparazione</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;font-style:italic;line-height:1;margin-bottom:2rem;">Cosa portare<br><em style="color:var(--red);">in valigia</em></h2>
+    <div class="divider"></div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:1.5rem;">
+
+      <div style="background:var(--cream);padding:1.4rem;border-radius:2px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px;">📄 Documenti</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Passaporto valido almeno 6 mesi</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Fotocopie di passaporto e documenti</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Copie digitali sul telefono</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> <span>TDAC online entro 3 giorni prima dell'arrivo (gratis su tdac.immigration.go.th)</span></li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Assicurazione viaggio (es. Heymondo)</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Biglietti e prenotazioni</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Carte di pagamento</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Un po' di contanti</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--cream);padding:1.4rem;border-radius:2px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px;">🌊 Sole e mare</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Crema solare SPF 30-50</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Occhiali da sole</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Cappello</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Borraccia</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Doposole / crema idratante</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> <strong style="color:var(--ink);">Repellente zanzare (JUNGLE)</strong></li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Due costumi da bagno</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Telo mare</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Dry bag / custodia impermeabile per telefono</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Maschera da snorkeling (facoltativa)</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--cream);padding:1.4rem;border-radius:2px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px;">🛕 Templi</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Pantaloni o gonna sotto il ginocchio (no jeans strappati)</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Maglia che copra le spalle</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Scarpe facili da togliere / calze da buttare</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> <strong style="color:var(--ink);">Sarong o foulard</strong> (copricorpo di emergenza)</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--cream);padding:1.4rem;border-radius:2px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px;">💊 Salute</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Farmaci personali</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Fermenti lattici + antidiarroico</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Antistaminico + crema per punture</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Cerotti, disinfettante, cerotti per vesciche</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Antidolorifico / antifebbrile</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--cream);padding:1.4rem;border-radius:2px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px;">👟 Scarpe e vestiti</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Scarpe da ginnastica comode</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Sandali / infradito</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> <strong style="color:var(--ink);">Felpa o giacca leggera</strong> per voli e aria condizionata</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--cream);padding:1.4rem;border-radius:2px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px;">🌞 In giro di giorno</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Zainetto e borsello</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Impermeabile leggero o poncho</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Sacchetto per biancheria sporca</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Buste per costumi bagnati</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Lucchetto per valigia/zaino</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--cream);padding:1.4rem;border-radius:2px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px;">💄 Beauty</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Spazzolino e dentifricio</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Shampoo/bagnodoccia da viaggio</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Deodorante</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Gel igienizzante</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Salviettine e fazzoletti</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--cream);padding:1.4rem;border-radius:2px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px;">📱 Elettronica e app</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px;">
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Telefono + caricatore</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Power bank (nel bagaglio a mano)</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Adattatore universale</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> Cuffie</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> <strong style="color:var(--ink);">eSIM thailandese</strong> (Airalo, <a href="https://www.ais.th/esim-traveller/#/" target="_blank" style="color:var(--red);">AIS</a>, TrueMove)</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> App <strong style="color:var(--ink);">Grab o Bolt</strong> per i taxi</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> App <strong style="color:var(--ink);">Tricount</strong> per dividere le spese</li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> App <strong style="color:var(--ink);">Qatar Airways</strong></li>
+          <li style="font-size:14px;color:var(--ink-light);display:flex;gap:6px;"><span style="color:var(--red);">□</span> GoPro o action cam</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- NOTE IMPORTANTI -->
+<div style="background:var(--cream-dark);padding:4rem 2rem;border-top:1px solid rgba(201,169,110,.15);">
+  <div style="max-width:900px;margin:0 auto;">
+    <p class="section-label">Prima di confermare</p>
+    <h2 style="font-family:Barlow Condensed,sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:300;line-height:1.1;margin-bottom:2rem;">Note importanti</h2>
+    <div class="divider"></div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:rgba(201,169,110,.1);margin-bottom:2rem;">
+
+      <div style="background:var(--cream);padding:1.75rem;border-top:2px solid var(--red);">
+        <div style="font-size:1.3rem;margin-bottom:.75rem;">💳</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;font-style:italic;color:var(--ink);margin-bottom:.75rem;">Come confermare il posto</div>
+        <div style="font-size:.825rem;color:var(--ink-light);line-height:1.7;">
+          Vedi il piano pagamenti nella sezione quota — acconto 250€ + 3 rate da 430€ fino al 29 novembre 2026.
+        </div>
+      </div>
+
+      <div style="background:var(--cream);padding:1.75rem;border-top:2px solid var(--red);">
+        <div style="font-size:1.3rem;margin-bottom:.75rem;">🛡️</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;font-style:italic;color:var(--ink);margin-bottom:.75rem;">Assicurazione di viaggio</div>
+        <div style="font-size:.825rem;color:var(--ink-light);line-height:1.7;">
+          L'assicurazione non è inclusa nella quota. Ogni partecipante è tenuto a stipularne una prima della partenza.<br><br>
+          Consiglio <strong style="color:var(--ink);"><a href="https://www.heymondo.it" target="_blank" style="color:var(--ink);border-bottom:1px solid rgba(26,22,18,.3);">Heymondo</a></strong> — buona copertura per viaggi in Asia, prezzi accessibili.
+        </div>
+      </div>
+
+      <div style="background:var(--cream);padding:1.75rem;border-top:2px solid rgba(201,169,110,.3);">
+        <div style="font-size:1.3rem;margin-bottom:.75rem;">📋</div>
+        <div style="font-family:Barlow Condensed,sans-serif;font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:.75rem;">Variazioni e imprevisti</div>
+        <div style="font-size:.825rem;color:var(--ink-light);line-height:1.7;">
+          Il programma è indicativo e può subire variazioni per cause meteo, logistiche o di forza maggiore. Eventuali modifiche saranno comunicate tempestivamente e gestite nel miglior modo possibile.
+        </div>
+      </div>
+
+      <div style="background:var(--cream);padding:1.75rem;border-top:2px solid rgba(201,169,110,.3);">
+        <div style="font-size:1.3rem;margin-bottom:.75rem;">✈️</div>
+        <div style="font-family:Barlow Condensed,sans-serif;font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:.75rem;">Volo intercontinentale</div>
+        <div style="font-size:.825rem;color:var(--ink-light);line-height:1.7;">
+          Il volo Roma ↔ Thailandia è a carico di ciascun partecipante e va prenotato autonomamente.
+        </div>
+      </div>
+
+      <div style="background:var(--cream);padding:1.75rem;border-top:2px solid rgba(201,169,110,.3);">
+        <div style="font-size:1.3rem;margin-bottom:.75rem;">💰</div>
+        <div style="font-family:Barlow Condensed,sans-serif;font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:.75rem;">Spese non incluse</div>
+        <div style="font-size:.825rem;color:var(--ink-light);line-height:1.7;">
+          Sono a carico del partecipante: pasti non inclusi nelle strutture, bevande, mance, transfer in Grab, spese personali e qualsiasi attività opzionale non prevista nel programma.
+        </div>
+      </div>
+
+      <div style="background:var(--cream);padding:1.75rem;border-top:2px solid rgba(201,169,110,.3);">
+        <div style="font-size:1.3rem;margin-bottom:.75rem;">👥</div>
+        <div style="font-family:Barlow Condensed,sans-serif;font-size:1.15rem;font-weight:400;color:var(--ink);margin-bottom:.75rem;">Numero partecipanti</div>
+        <div style="font-size:.825rem;color:var(--ink-light);line-height:1.7;">
+          I posti sono limitati. Contattami per verificare la disponibilità.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+ <p style="font-family:Barlow Condensed,sans-serif;font-size:1.5rem;font-weight:300;color:var(--red);margin-bottom:1rem;">Hai domande?</p>
+ <p>Per informazioni, prenotazioni e chiarimenti contattami.<br>
+ Il programma potrebbe subire variazioni per cause meteorologiche o logistiche.<br><br>
+ <strong>Quota: 1.540€ a persona · Volo intercontinentale escluso</strong><br>
+ <span style="font-size:.75rem;color:var(--ink-light);">Thailandia · Dicembre 2026 – Gennaio 2027</span></p>
+</footer>
+
+
+<!-- INFO PRATICHE -->
+<section id="info-pratiche">
+<div style="background:#1A1612;padding:4rem 2rem;border-top:2px solid #C0392B;">
+  <div style="max-width:900px;margin:0 auto;">
+    <p class="section-label" style="color:#C9A96E;">Cultura & Rispetto</p>
+    <h2 class="section-title" style="color:#F7F3EE;">Informazioni<br><em style="color:#C0392B;font-family:Barlow Condensed,sans-serif;font-style:italic;">pratiche</em></h2>
+    <div class="divider"></div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:2rem;">
+
+      <div style="background:#2A2420;border-radius:12px;padding:1.5rem;border-left:3px solid #c0392b;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e74c3c;margin-bottom:1rem;">⛔ Vietato per legge</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem;">
+          <li style="font-size:13px;color:#D8D0C8;">🚬 Fumare in spiaggia o in luoghi pubblici</li>
+          <li style="font-size:13px;color:#D8D0C8;">🍺 Bere alcolici in luoghi non autorizzati</li>
+          <li style="font-size:13px;color:#D8D0C8;">📷 Fotografare monaci senza consenso</li>
+          <li style="font-size:13px;color:#D8D0C8;">💊 Introdurre droghe nel paese (pena severissima)</li>
+          <li style="font-size:13px;color:#D8D0C8;">👑 Critiche alla monarchia thailandese</li>
+          <li style="font-size:13px;color:#D8D0C8;">🐘 Acquistare prodotti da animali protetti</li>
+        </ul>
+      </div>
+
+      <div style="background:#2A2420;border-radius:12px;padding:1.5rem;border-left:3px solid #C9A96E;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C9A96E;margin-bottom:1rem;">🙏 Galateo Thai</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem;">
+          <li style="font-size:13px;color:#D8D0C8;">👟 Togliere le scarpe prima di entrare nei templi</li>
+          <li style="font-size:13px;color:#D8D0C8;">🧎 Non mostrare la pianta del piede verso i Buddha</li>
+          <li style="font-size:13px;color:#D8D0C8;">🤲 Non toccare la testa di una persona</li>
+          <li style="font-size:13px;color:#D8D0C8;">😊 Sorridere sempre — è il Paese del Sorriso</li>
+          <li style="font-size:13px;color:#D8D0C8;">💰 Non alzare la voce né mostrar rabbia in pubblico</li>
+          <li style="font-size:13px;color:#D8D0C8;">💵 Contrattare al mercato è normale e divertente</li>
+        </ul>
+      </div>
+
+      <div style="background:#2A2420;border-radius:12px;padding:1.5rem;border-left:3px solid #27ae60;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2ecc71;margin-bottom:1rem;">💡 Consigli pratici</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem;">
+          <li style="font-size:13px;color:#D8D0C8;">🌊 Crema solare obbligatoria — il sole scotta forte</li>
+          <li style="font-size:13px;color:#D8D0C8;">🦟 Repellente per insetti consigliato la sera</li>
+          <li style="font-size:13px;color:#D8D0C8;">🌡️ Idratarsi sempre — caldo e umidità elevata</li>
+          <li style="font-size:13px;color:#D8D0C8;">🚿 L'acqua del rubinetto non è potabile</li>
+          <li style="font-size:13px;color:#D8D0C8;">🛺 Usare Grab (come Uber) per taxi sicuri e tariffati</li>
+          <li style="font-size:13px;color:#D8D0C8;">💳 I contanti sono necessari in molti posti</li>
+          <li style="font-size:13px;color:#D8D0C8;">📱 SIM locale: AIS / DTAC / True — 15€ per 30 giorni</li>
+        </ul>
+      </div>
+
+      <div style="background:#2A2420;border-radius:12px;padding:1.5rem;border-left:3px solid #3498db;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#5dade2;margin-bottom:1rem;">🗣️ Parole utili in Thai</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem;">
+          <li style="font-size:13px;color:#D8D0C8;"><strong style="color:#C9A96E;">Sawasdee krap/ka</strong> — Ciao (uomo/donna)</li>
+          <li style="font-size:13px;color:#D8D0C8;"><strong style="color:#C9A96E;">Khob khun krap/ka</strong> — Grazie</li>
+          <li style="font-size:13px;color:#D8D0C8;"><strong style="color:#C9A96E;">Mai pen rai</strong> — Non c'è problema</li>
+          <li style="font-size:13px;color:#D8D0C8;"><strong style="color:#C9A96E;">Aroi mak</strong> — Molto buono (cibo)</li>
+          <li style="font-size:13px;color:#D8D0C8;"><strong style="color:#C9A96E;">Thao rai?</strong> — Quanto costa?</li>
+          <li style="font-size:13px;color:#D8D0C8;"><strong style="color:#C9A96E;">Hong nam yoo thee nai?</strong> — Dov'è il bagno?</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+
+
+<script>
+function tog(row){
+ const body = row.querySelector('.day-body');
+ const chev = row.querySelector('.chev-icon');
+ if (!body) return;
+ const isOpen = body.classList.contains('open');
+ body.classList.toggle('open', !isOpen);
+ if (chev) chev.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
